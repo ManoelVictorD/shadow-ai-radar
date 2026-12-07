@@ -214,7 +214,7 @@ export default function App() {
             <h1>
               Radar de <span>Shadow AI</span>
             </h1>
-            <p>Descubra quais ferramentas de IA Aplicada Aplicada sua empresa usa — sem sair da máquina.</p>
+            <p>Descubra quais ferramentas de IA Aplicada sua empresa usa — sem sair da máquina.</p>
           </div>
         </div>
         <div className="header-meta">

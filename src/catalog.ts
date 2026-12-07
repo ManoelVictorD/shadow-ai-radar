@@ -1,4 +1,4 @@
-// Catálogo curado de ferramentas de IA Aplicada Aplicada conhecidas.
+// Catálogo curado de ferramentas de IA Aplicada conhecidas.
 // Cada entrada descreve o que a ferramenta faz com os dados do usuário,
 // com base nas políticas públicas de cada fornecedor (consultadas em
 // dezembro/2026 — ver docs/architecture.md). A base é versionada junto com

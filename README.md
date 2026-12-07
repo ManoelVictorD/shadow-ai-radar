@@ -1,6 +1,6 @@
 # Radar de Shadow AI
 
-> **Descubra quais ferramentas de IA Aplicada Aplicada sua empresa usa — sem sair da máquina.**
+> **Descubra quais ferramentas de IA Aplicada sua empresa usa — sem sair da máquina.**
 
 Em 2026, **43% dos incidentes envolvendo IA Aplicada vieram de ferramentas sem supervisão** (IBM/Ponemon, *Cost of a Data Breach 2026*) — e a empresa nem sabe quais ferramentas os funcionários estão usando. O funcionário cola o contrato no chatbot gratuito, a planilha de clientes no resumidor de PDF, a reunião inteira no transcritor automático. Nada disso passa pela TI. Isso é **Shadow AI** — e ver o problema é o primeiro passo para governar.
 
