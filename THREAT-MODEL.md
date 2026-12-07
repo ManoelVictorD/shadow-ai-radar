@@ -45,7 +45,13 @@
 
 ## 4. Teste adversário (antes do release v1.0)
 
-Vetores tentados contra o servidor local (2026-12-07), todos antes da publicação:
+Desde 2026-12-07 o teste adversário é uma **suíte automatizada** em
+`tests/adversarial.test.ts` (36 vetores, executada pelo `npm test`) e
+documentada em `docs/adversarial-test.md`. Os vetores abaixo foram tentados
+manualmente contra o servidor local antes da publicação, todos antes do
+primeiro push público; a suíte automatizada cobre os mesmos ataques e
+mais (typosquatting, prompt injection no conteúdo varrido, arquivo gigante,
+rajada de varreduras, XSS no relatório, traversal no nome do arquivo).
 
 | Vetor | Resultado |
 |---|---|
@@ -60,6 +66,14 @@ Vetores tentados contra o servidor local (2026-12-07), todos antes da publicaç�
 | Rajada de requisições | Rate limiting (429 após o limite) |
 | URL completa no histórico com dado sensível no caminho | Nunca persistida nem devolvida (só domínio + contagem) |
 
+**Falha encontrada pelo teste adversário de 2026-12-07 e corrigida:**
+o rate limiting (vetor 9 da tabela) **não era aplicado** — o plugin estava
+registrado, mas o `await` que faltava no registro fazia o hook `onRoute`
+não alcançar as rotas, e qualquer rajada recebia 201. Corrigido em
+`src/server.ts` (`await fastify.register(rateLimit, ...)` antes das rotas)
+e coberto pelo vetor 36 da suíte (`tests/adversarial.test.ts`). Detalhes
+em `docs/adversarial-test.md`.
+
 ## 5. Riscos aceitos (com justificativa, gatilho e prazo)
 
 | # | Risco aceito | Justificativa | Gatilho de revisita | Prazo |
@@ -68,11 +82,18 @@ Vetores tentados contra o servidor local (2026-12-07), todos antes da publicaç�
 | R2 | Domínio amplo em ferramentas embutidas (Notion, Canva, Adobe) pode superestimar o uso | Não há como distinguir, pelo domínio, o uso da IA Aplicada embutida do uso do produto. A limitação está documentada no README e no relatório. | Quando houver fonte de detecção mais precisa (ex.: extensão de navegador) | Próximo ciclo de catálogo |
 | R3 | Catálogo curado pode ficar desatualizado (ferramenta nova não detectada) | O catálogo é versionado e a limitação é declarada. A atualização é manual até haver o script de atualização (roadmap). | Novo release do catálogo | Revisão mensal |
 | R4 | Histórico de navegação apagado ou em outro perfil não é varrido | Limite da fonte de dados local; declarado como "limite honesto". | N/A (limite da fonte) | — |
+| R5 | Alertas do Scorecard BranchProtection e CodeReview (exigem revisão de PR) permanecem abertos | O critério do Scorecard é mais rígido que a baseline A15 do programa, que pede só status checks obrigatórios — e a proteção da branch `main` **tem** os 5 status checks ativos (verificado via API em 2026-12-07: `lint + typecheck + testes + build`, `npm audit`, `build da imagem + Trivy`, `Gitleaks`, `Semgrep + SARIF`, com `strict: true`). Exigir revisão de PR quebraria o fluxo de push via API do programa (não há revisor humano em cada push automatizado). A decisão é consciente: os alertas do Scorecard sobre esses dois checks são aceitos, não são falha da baseline. | Se o fluxo de publicação passar a usar PRs com revisor humano | Revisão quando o fluxo mudar |
+| R6 | Alerta do Scorecard Maintained (repo com menos de 90 dias) | Falso positivo: o repositório foi criado em dezembro/2026 e o check exige 90 dias de histórico. Some sozinho com o tempo; não indica abandono. | Completar 90 dias de existência | Automático |
 
 ## 6. Plano de resposta a incidente
 
+O plano detalhado está em [`INCIDENT-RESPONSE.md`](INCIDENT-RESPONSE.md)
+(baseline A26): o que é um incidente neste projeto (sem back-end em nuvem),
+quem age, contenção, correção, comunicação via release do GitHub e
+post-mortem registrado aqui. Resumo:
+
 1. **Quem age:** o mantenedor (Manoel Victor Duarte, victorduarterabelo@gmail.com).
-2. **Conter:** se uma vulnerabilidade permitir leitura do histórico alheio ou execução remota, a correção sai em até 72 h (crítica) e o release é publicado com o aviso.
-3. **Prazo:** ver `SECURITY.md` (crítica: resposta em 24 h).
-4. **Comunicar:** aviso na release do GitHub e, se houver dado de usuário afetado, contato direto — o projeto não coleta e-mail, então a comunicação é via release.
-5. **Registrar:** post-mortem curto no `THREAT-MODEL.md` (nova versão) com causa, correção e teste de regressão.
+2. **Conter:** sem servidor central para desligar — a contenção é avisar na release do GitHub para não usar a versão afetada, até a correção sair.
+3. **Prazo:** ver `SECURITY.md` (crítica: resposta em 24 h, correção em até 72 h).
+4. **Comunicar:** aviso na release do GitHub — o projeto não coleta e-mail, então a comunicação é via release.
+5. **Registrar:** post-mortem curto aqui no `THREAT-MODEL.md` (nova versão) com causa, correção e teste de regressão.

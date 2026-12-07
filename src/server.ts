@@ -21,7 +21,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const panelDir = join(here, 'panel');
 const panelIndex = join(panelDir, 'index.html');
 
-export function buildServer(dbPath: string = config.dbPath) {
+export async function buildServer(dbPath: string = config.dbPath) {
   const db = openDb(dbPath);
   const fastify = Fastify({
     logger: { level: 'info' },
@@ -55,7 +55,16 @@ export function buildServer(dbPath: string = config.dbPath) {
 
   // Rate limiting global (baseline B8): 100 requisições/minuto por IP.
   // As varreduras têm limite próprio e mais estrito (10/min).
-  fastify.register(rateLimit, { max: 100, timeWindow: '1 minute' });
+  //
+  // ATENÇÃO — o `await` aqui é obrigatório, não é estilo: o
+  // @fastify/rate-limit instala o limite pelo hook `onRoute`, que só
+  // alcança as rotas registradas DEPOIS dele. Como `fastify.register()` é
+  // assíncrono, sem o `await` as rotas da API eram registradas antes do
+  // plugin carregar — e nenhum limite era aplicado (o servidor respondia
+  // 201 para qualquer rajada). Descoberto pelo teste adversário de
+  // 2026-12-07 (ver docs/adversarial-test.md, vetor 24). Nunca remover
+  // este `await` sem reexecutar o teste de rajada.
+  await fastify.register(rateLimit, { max: 100, timeWindow: '1 minute' });
 
   // Upload do arquivo de histórico (multipart, até 10 MB).
   fastify.register(multipart, {
@@ -133,7 +142,7 @@ export function buildServer(dbPath: string = config.dbPath) {
 }
 
 async function main(): Promise<void> {
-  const { fastify } = buildServer();
+  const { fastify } = await buildServer();
   try {
     await fastify.listen({ host: config.host, port: config.port });
     fastify.log.info(

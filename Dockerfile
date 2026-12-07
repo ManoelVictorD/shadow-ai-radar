@@ -1,8 +1,15 @@
 # Shadow AI Radar — imagem Docker
 # Multi-stage: build (com toolchain nativa p/ better-sqlite3) → runtime mínimo.
 # Roda como usuário não-root; nenhum segredo na imagem (não há segredo no projeto).
+#
+# Imagem base PINADA POR DIGEST (baseline A17): o digest abaixo é o da lista
+# de manifestos da tag `node:20-bookworm-slim` (multi-arquitetura), conferido
+# em 2026-12-07 na API do Docker Hub e no registry (mesmo valor nas duas
+# fontes). A tag aponta para a imagem de 2026-04-22. Para atualizar a base,
+# buscar o digest atual da tag e trocar o valor aqui (o Dependabot não
+# atualiza digest de Dockerfile automaticamente).
 
-FROM node:20-bookworm-slim AS build
+FROM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS build
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
     && rm -rf /var/lib/apt/lists/*
@@ -14,7 +21,7 @@ COPY panel-src ./panel-src
 RUN npm run build \
     && npm prune --omit=dev --legacy-peer-deps
 
-FROM node:20-bookworm-slim AS runtime
+FROM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 # Atualiza os pacotes Debian da imagem base (corrige as CVEs do sistema

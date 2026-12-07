@@ -60,7 +60,7 @@ function multipartBody(
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'radar-api-test-'));
-  const { fastify: server } = buildServer(join(dir, 'test.db'));
+  const { fastify: server } = await buildServer(join(dir, 'test.db'));
   fastify = server;
   await fastify.ready();
 });
