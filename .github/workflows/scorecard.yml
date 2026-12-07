@@ -7,16 +7,22 @@ on:
   schedule:
     - cron: "0 10 * * 1"
 
+# O topo fica só com leitura: o scorecard-action com publish_results
+# VERIFICA o workflow e recusa qualquer permissão de escrita global —
+# as escritas necessárias vão no nível do job.
 permissions:
   contents: read
-  security-events: write
   actions: read
-  id-token: write
 
 jobs:
   analysis:
     name: Scorecard
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+      id-token: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
