@@ -1,0 +1,20 @@
+services:
+  shadow-ai-radar:
+    build: .
+    container_name: shadow-ai-radar
+    ports:
+      # O radar é uma ferramenta local: a porta só é exposta no host.
+      - "127.0.0.1:3000:3000"
+    environment:
+      SHADOW_AI_RADAR_HOST: "0.0.0.0"
+      SHADOW_AI_RADAR_PORT: "3000"
+      SHADOW_AI_RADAR_DB: "/app/data/shadow-ai-radar.db"
+    volumes:
+      - shadow-ai-radar-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+
+volumes:
+  shadow-ai-radar-data:

@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+*.md
+tests
+panel-src
+data
+coverage
+Dockerfile
+docker-compose.yml
+.dockerignore
