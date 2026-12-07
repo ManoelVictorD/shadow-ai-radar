@@ -17,6 +17,13 @@ RUN npm run build \
 FROM node:20-bookworm-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
+# Atualiza os pacotes Debian da imagem base (corrige as CVEs do sistema
+# operacional encontradas pelo Trivy) e remove o npm/corepack do runtime:
+# o app roda só com `node`; os pacotes empacotados com o npm (tar, glob,
+# cross-spawn...) carregavam vulnerabilidades HIGH/CRITICAL para a imagem.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 RUN groupadd -r radar && useradd -r -g radar radar \
     && mkdir -p /app/data && chown -R radar:radar /app
 COPY --from=build /app/node_modules ./node_modules
