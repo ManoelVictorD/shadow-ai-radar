@@ -4,7 +4,6 @@ dist
 .github
 *.md
 tests
-panel-src
 data
 coverage
 Dockerfile
