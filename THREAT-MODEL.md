@@ -97,3 +97,10 @@ post-mortem registrado aqui. Resumo:
 3. **Prazo:** ver `SECURITY.md` (crítica: resposta em 24 h, correção em até 72 h).
 4. **Comunicar:** aviso na release do GitHub — o projeto não coleta e-mail, então a comunicação é via release.
 5. **Registrar:** post-mortem curto aqui no `THREAT-MODEL.md` (nova versão) com causa, correção e teste de regressão.
+
+## Correção — baseline v2.7 (2026-12-10, auditoria dupla)
+
+- **A32 (Node 20 EOL → 24.24.0):** `Dockerfile` com `node:24.24.0-bookworm-slim` fixado por
+  digest nos dois estágios (`sha256:115c0283…`, verificado na API do Docker Hub em 10/12/2026);
+  CI (`node-version: 24.24.0`) e `engines` (`>=24.24.0` em `package.json` + lockfile). O Node 20
+  está EOL e não recebe correção (release de segurança de 09/dez/2026, 17 CVEs).
