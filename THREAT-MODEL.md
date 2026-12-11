@@ -104,3 +104,8 @@ post-mortem registrado aqui. Resumo:
   digest nos dois estágios (`sha256:115c0283…`, verificado na API do Docker Hub em 10/12/2026);
   CI (`node-version: 24.24.0`) e `engines` (`>=24.24.0` em `package.json` + lockfile). O Node 20
   está EOL e não recebe correção (release de segurança de 09/dez/2026, 17 CVEs).
+
+## Canary token — tripwire de detecção (A49, plantada 11/12/2026)
+
+- **URL:** https://canarytokens.com/feedback/images/lh39bje8m5pxpdcs56mpw7r69/submit.aspx (tipo URL, nunca credencial)
+- **Alerta:** victorduarterabelo@gmail.com — se a URL for acessada, um alerta vai para o e-mail de monitoramento.

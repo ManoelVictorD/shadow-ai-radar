@@ -139,6 +139,8 @@ Sem consentimento explícito, as varreduras respondem `400` com o código `CONSE
 - **Headers de segurança** (CSP restritiva sem recurso externo, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, COOP/CORP), rate limiting (100 req/min global; 10 varreduras/min), limite de payload (1 MB JSON / 10 MB arquivo), timeout de conexão de 30 s.
 - **CI bloqueante**: lint + typecheck + testes + build, `npm audit` (HIGH/CRITICAL), Trivy na imagem Docker, Gitleaks (histórico completo), Semgrep (SAST, ERROR bloqueia, SARIF no code scanning), Dependabot, Actions fixadas por SHA.
 - **Sem segredos no código** — o projeto não tem nenhuma credencial: nem no código, nem em variável de ambiente.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/feedback/images/lh39bje8m5pxpdcs56mpw7r69/submit.aspx — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
 
 Ver [`SECURITY.md`](SECURITY.md) (como reportar vulnerabilidade), [`THREAT-MODEL.md`](THREAT-MODEL.md) (modelo de ameaças, OWASP Top 10:2025) e [`docs/architecture.md`](docs/architecture.md) (decisões de arquitetura).
 
