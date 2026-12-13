@@ -74,6 +74,7 @@ Abra **http://127.0.0.1:3000**. O servidor escuta só em localhost por padrão.
 | `SHADOW_AI_RADAR_HOST` | `127.0.0.1` | Endereço de escuta |
 | `SHADOW_AI_RADAR_PORT` | `3000` | Porta |
 | `SHADOW_AI_RADAR_DB` | `data/shadow-ai-radar.db` | Caminho do SQLite local |
+| `SHADOW_AI_RADAR_ALLOWED_HOSTS` | *(vazio)* | Nomes exatos (separados por vírgula) aceitos além de loopback na guarda anti-CSRF/DNS-rebinding da API — só para quem expõe na rede conscientemente e acessa por nome próprio |
 
 ### Docker
 

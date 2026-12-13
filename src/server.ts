@@ -15,6 +15,7 @@ import fastifyStatic from '@fastify/static';
 import { config } from './config.js';
 import { openDb } from './db.js';
 import { ApiError, internalError } from './errors.js';
+import { registerLocalGuard } from './local-guard.js';
 import { registerApiRoutes } from './routes/api.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -70,6 +71,10 @@ export async function buildServer(dbPath: string = config.dbPath) {
   fastify.register(multipart, {
     limits: { fileSize: config.maxHistoryBytes, files: 1, fields: 10 },
   });
+
+  // Guarda anti-CSRF/DNS-rebinding em toda a API (auditoria 13/12,
+  // item 4): Host/Origin só loopback (+ allowlist do operador).
+  registerLocalGuard(fastify, config.allowedHosts);
 
   registerApiRoutes(fastify, db);
 
