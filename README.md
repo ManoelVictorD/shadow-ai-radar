@@ -160,3 +160,6 @@ Node 20+ · TypeScript · Fastify · SQLite (`better-sqlite3`) · Zod · React 1
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE). Autor: Manoel Victor Duarte.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
