@@ -24,6 +24,25 @@ function parseAllowedHosts(value: string | undefined): string[] {
     .filter((host) => /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(host));
 }
 
+/**
+ * Fail-closed de exposição (auditoria 15/12/2026): bind fora de loopback
+ * expunha a API inteira sem autenticação — a guarda de Host é forjável
+ * por cliente não-navegador. Sem token de API implementado, o boot
+ * recusa host não-loopback. ALLOWED_HOSTS não é autenticação.
+ */
+export function assertLoopbackBind(host: string): void {
+  const h = host.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  const loopback =
+    h === 'localhost' || h === '::1' || /^127\.(\d{1,3}\.){2}\d{1,3}$/.test(h);
+  if (!loopback) {
+    throw new Error(
+      `SHADOW_AI_RADAR_HOST=${host} recusado: a API não tem autenticação e ` +
+        'SHADOW_AI_RADAR_ALLOWED_HOSTS não é autenticação (header Host é ' +
+        'forjável). Escute só em loopback (127.0.0.1).',
+    );
+  }
+}
+
 export const config = {
   host: process.env.SHADOW_AI_RADAR_HOST ?? '127.0.0.1',
   allowedHosts: parseAllowedHosts(process.env.SHADOW_AI_RADAR_ALLOWED_HOSTS),

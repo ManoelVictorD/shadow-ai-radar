@@ -173,3 +173,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 38 | Backup/ransomware/restore | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 39 | Log forjado/ausente | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 40 | Licença/acessibilidade/performance | aplicável | controles da baseline + evidência em CI (ver acima) |
+
+## Correção 15/12/2026 — exposição sem autenticação fechada
+
+`SHADOW_AI_RADAR_HOST` fora de loopback agora é **recusado no boot** (`assertLoopbackBind`): a API não tem autenticação e a guarda de `Host` é forjável por cliente não-navegador; `SHADOW_AI_RADAR_ALLOWED_HOSTS` não é autenticação. Risco antes registrado como aceito deixa de existir por construção.

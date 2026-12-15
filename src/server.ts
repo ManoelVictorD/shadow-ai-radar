@@ -1,8 +1,8 @@
 // Servidor do Radar de Shadow AI — Fastify + SQLite local + painel React.
 //
 // O servidor escuta só em localhost por padrão (127.0.0.1): o radar é uma
-// ferramenta local, não um serviço público. Para expor na rede, defina
-// SHADOW_AI_RADAR_HOST=0.0.0.0 conscientemente (ver THREAT-MODEL.md).
+// ferramenta local, não um serviço público. Bind fora de loopback é
+// recusado no boot (sem autenticação na API; ver THREAT-MODEL.md).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -12,7 +12,7 @@ import helmet from '@fastify/helmet';
 import multipart from '@fastify/multipart';
 import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
-import { config } from './config.js';
+import { assertLoopbackBind, config } from './config.js';
 import { openDb } from './db.js';
 import { ApiError, internalError } from './errors.js';
 import { registerLocalGuard } from './local-guard.js';
@@ -147,6 +147,7 @@ export async function buildServer(dbPath: string = config.dbPath) {
 }
 
 async function main(): Promise<void> {
+  assertLoopbackBind(config.host);
   const { fastify } = await buildServer();
   try {
     await fastify.listen({ host: config.host, port: config.port });

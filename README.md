@@ -71,7 +71,7 @@ Abra **http://127.0.0.1:3000**. O servidor escuta só em localhost por padrão.
 
 | Variável de ambiente | Padrão | Para quê |
 |---|---|---|
-| `SHADOW_AI_RADAR_HOST` | `127.0.0.1` | Endereço de escuta |
+| `SHADOW_AI_RADAR_HOST` | `127.0.0.1` | Endereço de escuta — **só loopback**; valor fora de loopback é recusado no boot (a API não tem autenticação e `ALLOWED_HOSTS` não é autenticação) |
 | `SHADOW_AI_RADAR_PORT` | `3000` | Porta |
 | `SHADOW_AI_RADAR_DB` | `data/shadow-ai-radar.db` | Caminho do SQLite local |
 | `SHADOW_AI_RADAR_ALLOWED_HOSTS` | *(vazio)* | Nomes exatos (separados por vírgula) aceitos além de loopback na guarda anti-CSRF/DNS-rebinding da API — só para quem expõe na rede conscientemente e acessa por nome próprio |
