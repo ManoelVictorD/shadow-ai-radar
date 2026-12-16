@@ -70,3 +70,8 @@ GAPs abertos nesta data: E2E/UI, Pentest, Mutação, Snapshot, Dispositivo, Resp
   endurecido (hide-scrollbars, font-render-hinting=none, disable-lcd-text,
   escala 1, colorScheme light, document.fonts.ready), baseline regenerada
   com revisão visual registrada (mesma UI), diff local 0,000%, axe 0.
+- Correção CI 16/12, 2ª passada preventiva (não-visual): painel usa
+  fonte system-ui, classe que reprovou no runner mesmo endurecida
+  (reforma 8,657%, ruido 5,936%). Captura padroniza 'DejaVu Sans'
+  (padrão onda 9), baseline regenerada com revisão visual registrada,
+  sem tocar interface; diff local 0,000%, axe 0.
