@@ -1,0 +1,12 @@
+{
+  "dir": "dist/panel",
+  "base": "/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "baseline": "tests/visual-regression/baseline.png",
+  "budgetBytes": 314000,
+  "budgetMs": 30000,
+  "maxDiffRatio": 0.02,
+  "axeMaxGraves": 0,
+  "nota": "medido 250560 bytes na elevação onda 7 (16/12/2026) + margem 25%; load teto 30000ms (CI frio); estouro reprova o CI"
+}

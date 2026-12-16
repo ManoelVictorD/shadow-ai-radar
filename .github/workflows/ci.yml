@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      - run: npm run test:coverage
       - run: npm run build
 
   audit:
@@ -218,3 +218,32 @@ jobs:
           inputs: .github/workflows/
           advanced-security: false
           online-audits: false
+
+  # Elevação onda 7 (16/12/2026, piso A83-A86): axe, regressão visual com
+  # baseline versionada, budget de performance e mutação dirigida — tudo
+  # ferramenta real que reprova, nunca menção.
+  elevacao:
+    name: elevação (axe + visual + performance + mutação)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Axe + visual-regression + performance budget (A84/A85/A86)
+        run: |
+          SHADOW_AI_RADAR_PORT=4173 node dist/server.js > /tmp/elevacao-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:4173/ && break; sleep 1; done
+          curl -fsS -o /dev/null http://127.0.0.1:4173/
+          node scripts/elevacao-ui.mjs --url http://127.0.0.1:4173/
+      - name: Mutação dirigida (A83)
+        run: npm run test:mutation
