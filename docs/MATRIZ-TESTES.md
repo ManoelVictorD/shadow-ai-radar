@@ -65,3 +65,8 @@ GAPs abertos nesta data: E2E/UI, Pentest, Mutação, Snapshot, Dispositivo, Resp
   HEAD conferido contra o remoto após o push.
 - Restante honesto: GAPs anteriores fora do piso (ex.: property-based,
   pentest, dispositivo) seguem nomeados com dono/prazo nas linhas acima.
+- Correção CI 16/12 (não-visual): visual-regression reprovou no runner
+  (diff 6,265% > 2%, scrollbar/hinting do Chrome do runner). Script
+  endurecido (hide-scrollbars, font-render-hinting=none, disable-lcd-text,
+  escala 1, colorScheme light, document.fonts.ready), baseline regenerada
+  com revisão visual registrada (mesma UI), diff local 0,000%, axe 0.
