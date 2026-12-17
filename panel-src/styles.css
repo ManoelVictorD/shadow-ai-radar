@@ -77,9 +77,10 @@ input, select { font: inherit; }
 
 /* ---------- Layout principal ---------- */
 .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 
 .panel {
+  min-width: 0;
   background: linear-gradient(165deg, rgba(10, 61, 32, 0.85), rgba(5, 46, 22, 0.9));
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
@@ -231,3 +232,12 @@ input, select { font: inherit; }
   .radar-sweep, .radar-blip-ping { animation: none; }
   .btn { transition: none; }
 }
+
+/* Estado carregando inicial (design-estados-ui): placeholder acessível no
+   HTML, removido quando a interface monta — sem layout shift (overlay). */
+.carregando-inicial{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.75rem;background:Canvas;color:CanvasText;font-family:system-ui,sans-serif;font-size:1rem}
+.carregando-inicial::before{content:"";width:1.25rem;height:1.25rem;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:carregando-girar .8s linear infinite}
+@keyframes carregando-girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.carregando-inicial::before{animation:none}}
+
+code { overflow-wrap: anywhere; }

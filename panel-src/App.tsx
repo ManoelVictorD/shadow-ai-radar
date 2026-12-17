@@ -53,6 +53,7 @@ function kindLabel(kind: string): string {
 }
 
 export default function App() {
+  useEffect(() => { document.getElementById('carregando-inicial')?.remove(); }, []);
   const [catalog, setCatalog] = useState<CatalogTool[]>([]);
   const [catalogVersion, setCatalogVersion] = useState('');
   const [scans, setScans] = useState<ScanRow[]>([]);
