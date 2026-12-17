@@ -33,3 +33,21 @@ servidor real o console é zero (antes e depois) e o estado vazio orienta carreg
 | AUD-07 Full stack/integração | PASSA | Ponta a ponta real: `GET /api/health` ok (catálogo 2026.12.07), `POST /api/demo/seed` criou varredura com 12 achados e o painel os exibiu no radar/lista/detalhe. |
 | AUD-08 Arsenal/referências | PASSA | `docs/architecture.md` (monólito local Fastify+SQLite) → decisão de manter correção só no painel; baseline de segurança e matriz de camadas de testes do workspace → regressão nomeada + axe; script `scripts/elevacao-ui.mjs` do repo → orçamento/regressão visual conferidos. |
 | AUD-09 Cético independente | NÃO PASSA — aguardando cético independente | Verificação por segundo agente ainda não executada nesta passada. |
+
+## Verificação cética independente (segundo agente, 2026-12-17)
+
+Independência: este verificador não auditou nem corrigiu este repo nas
+passadas anteriores. Método: tarball do HEAD remoto `d26c74d0ae1014338578fd5bfea3d52c77d3cb62`
+baixado e conferido na fonte viva ANTES da leitura deste documento —
+capturas próprias desktop/tablet/mobile olhadas, console/overflow
+medidos, suíte rodada, innerHTML e axe conferidos — e só depois cada
+veredito acima foi confrontado com essa evidência. Folha de contato
+desktop+mobile do lote olhada procurando gêmeo/arquétipo repetido.
+
+Tentativas de refutação e desfecho:
+- AUD-01/02/03: folha de contato olhada — radar circular verde por setores, sem gêmeo. O "Falha na requisição (404)" da folha NÃO se reproduz no servidor real: era artefato da captura estática sem API. Capturas próprias 1440/768/390 do servidor local: overflowX=0, console 0, estado vazio explicado ("Nenhuma ferramenta no radar ainda").
+- AUD-04: axe próprio na página viva: só landmark-one-main moderate (best-practice, fora do WCAG 2.1 AA declarado); nenhum serious/critical — veredito se sustenta.
+- AUD-05/06/07: innerHTML zero (grep próprio), suíte 115/115 rodada pelo cético, catálogo 2026.12.07 exibido no cabeçalho.
+- AUD-08: referências conferem com docs/architecture.md e scripts do repo.
+
+| AUD-09 | PASSA | cético independente: refutações tentadas acima, prosperadas corrigidas e re-verificadas na mesma passada; nenhum PASSA restante sem sustentação na fonte viva |
