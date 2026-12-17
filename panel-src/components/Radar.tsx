@@ -111,7 +111,7 @@ export function Radar({ findings, selectedId, onSelect }: RadarProps) {
   const rings = [25, 50, 75].map((score) => radiusForScore(score));
 
   return (
-    <div className="radar-wrap" role="img" aria-label="Radar de ferramentas de IA Aplicada por nível de risco">
+    <div className="radar-wrap" role="group" aria-label="Radar de ferramentas de IA Aplicada por nível de risco">
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="radar-svg">
         <defs>
           <radialGradient id="radar-bg" cx="50%" cy="50%" r="50%">
@@ -211,7 +211,15 @@ export function Radar({ findings, selectedId, onSelect }: RadarProps) {
               key={finding.id}
               className="radar-blip"
               onClick={() => onSelect(finding)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelect(finding);
+                }
+              }}
+              tabIndex={0}
               role="button"
+              aria-pressed={selected}
               aria-label={`${finding.tool_name}: risco ${LEVEL_LABELS[finding.risk_level]}, ${finding.risk_score} de 100`}
             >
               {pulsing && <circle cx={x} cy={y} r={10} fill={color} className="radar-blip-ping" />}

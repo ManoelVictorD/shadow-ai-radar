@@ -296,11 +296,13 @@ export default function App() {
                 )}
                 <ul className="finding-list">
                   {(current?.findings ?? []).map((f) => (
-                    <li
-                      key={f.id}
-                      className={`finding-item ${f.id === selectedId ? 'selected' : ''}`}
-                      onClick={() => setSelectedId(f.id)}
-                    >
+                    <li key={f.id}>
+                      <button
+                        type="button"
+                        className={`finding-item ${f.id === selectedId ? 'selected' : ''}`}
+                        aria-pressed={f.id === selectedId}
+                        onClick={() => setSelectedId(f.id)}
+                      >
                       <span
                         className="finding-dot"
                         style={{ backgroundColor: LEVEL_COLORS[f.risk_level], color: LEVEL_COLORS[f.risk_level] }}
@@ -323,6 +325,7 @@ export default function App() {
                         <br />
                         <span className="lbl">{LEVEL_LABELS[f.risk_level]}</span>
                       </span>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -382,6 +385,7 @@ export default function App() {
                         <button
                           key={d}
                           className={`btn small ${selected.decision === d ? 'active' : ''}`}
+                          aria-pressed={selected.decision === d}
                           onClick={() => void handleDecide(selected, d)}
                           disabled={loading}
                         >

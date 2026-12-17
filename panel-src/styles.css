@@ -182,6 +182,8 @@ input, select { font: inherit; }
 .finding-list { list-style: none; margin: 0; padding: 0; }
 .finding-item {
   display: flex; align-items: center; gap: 12px; padding: 12px 10px;
+  width: 100%; background: transparent; border: none; color: inherit;
+  font: inherit; text-align: left;
   border-bottom: 1px solid rgba(132, 204, 22, 0.12); cursor: pointer; border-radius: 8px;
 }
 .finding-item:hover { background: rgba(132, 204, 22, 0.06); }
@@ -218,3 +220,14 @@ input, select { font: inherit; }
 .limits li { margin: 6px 0; break-inside: avoid; }
 .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--card-border); color: var(--muted); font-size: 0.85rem; }
 .footer p { margin: 4px 0; }
+
+/* Auditoria especializada 2026-12-17: foco visível e movimento reduzido.
+   Antes, blips do radar e itens da lista só respondiam ao clique e
+   nenhum elemento tinha anel de foco próprio. */
+:focus-visible { outline: 3px solid var(--lime-bright); outline-offset: 2px; }
+.radar-blip:focus-visible { outline: none; }
+.radar-blip:focus-visible circle { stroke: var(--paper); stroke-width: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep, .radar-blip-ping { animation: none; }
+  .btn { transition: none; }
+}
