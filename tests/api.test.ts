@@ -89,7 +89,15 @@ describe('health e catálogo', () => {
 
   it('respostas da API carregam headers de segurança', async () => {
     const response = await fastify.inject({ method: 'GET', url: '/api/health' });
-    expect(response.headers['content-security-policy']).toBeDefined();
+    // ESP-04 18/12: CSP restritiva, script-src só 'self' sem unsafe-inline/eval.
+    const csp = String(response.headers['content-security-policy'] ?? '');
+    const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('script-src')) ?? '';
+    expect(scriptSrc).toBe("script-src 'self'");
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).not.toContain('unsafe-inline');
+    expect(csp).not.toContain('unsafe-eval');
     expect(response.headers['x-content-type-options']).toBe('nosniff');
     expect(response.headers['x-frame-options']).toBe('DENY');
   });
