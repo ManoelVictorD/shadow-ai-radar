@@ -6,6 +6,9 @@ on:
     branches: [main]
   schedule:
     - cron: "0 10 * * 1"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 # O topo fica só com leitura: o scorecard-action com publish_results
 # VERIFICA o workflow e recusa qualquer permissão de escrita global —

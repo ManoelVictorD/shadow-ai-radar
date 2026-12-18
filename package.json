@@ -19,7 +19,9 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.panel.json",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "node scripts/mutation-check.mjs",
-    "test:ui": "node scripts/elevacao-ui.mjs --url http://127.0.0.1:4173/"
+    "test:ui": "node scripts/elevacao-ui.mjs --url http://127.0.0.1:4173/",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "dependencies": {
     "@fastify/helmet": "^13.0.2",
