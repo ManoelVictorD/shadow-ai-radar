@@ -12,6 +12,6 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ['dist/**', 'node_modules/**', 'coverage/**'],
+    ignores: ['tests/carga.k6.js', 'dist/**', 'node_modules/**', 'coverage/**'],
   },
 );

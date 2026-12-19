@@ -31,6 +31,8 @@ jobs:
           node-version: '24.24.0'
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Rebuild nativo explicito (better-sqlite3)
+        run: npm rebuild better-sqlite3
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:coverage
@@ -51,6 +53,8 @@ jobs:
           node-version: '24.24.0'
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Rebuild nativo explicito (better-sqlite3)
+        run: npm rebuild better-sqlite3
       - run: npm audit --audit-level=high
 
   docker:
@@ -240,6 +244,8 @@ jobs:
           node-version: 24.24.0
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Rebuild nativo explicito (better-sqlite3)
+        run: npm rebuild better-sqlite3
       - run: npm run build
       - name: Axe + visual-regression + performance budget (A84/A85/A86)
         run: |
