@@ -12,7 +12,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Integração | evidência | testes de integração/fluxo na suíte do CI |
 | Contrato/API | evidência | schema/validação de entrada testados na suíte |
 | Sistema | evidência | fluxo completo exercitado pela suíte |
-| E2E/UI | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| E2E/UI | evidência | QA visual/screenshot executando no CI (.github/workflows/ci.yml) |
 | Acessibilidade | evidência | axe-core 4.14.1 via scripts/elevacao-ui.mjs no CI (job elevacao), teto ratchet 0 violação(ões) critical/serious (zero) |
 | Visual/regressão | evidência | visual-regression desktop 1280x800 contra baseline versionada tests/visual-regression/baseline.png (scripts/elevacao-ui.mjs, diff máx 2%, animações desligadas, canvas mascarado) + snapshot estrutural na suíte; atualização de baseline só com revisão visual registrada |
 | Performance | evidência | performance budget em scripts/elevacao-ui.json: 314000 bytes / 30000ms (medido 250560 bytes na elevação + margem), estouro reprova o CI (job elevacao) |
@@ -26,15 +26,15 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | SCA | evidência | SCA + Dependabot + SBOM no CI (A2/A25) |
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
-| Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Pentest | evidência | suite adversarial executando no CI: tests/adversarial-ia.test.ts, tests/adversarial.test.ts |
 | Mutação | evidência | mutação dirigida scripts/mutation-check.mjs (3 mutantes nomeados no módulo crítico, break 100%), job elevacao do CI + workflow mutacao.yml semanal; próxima subida: ampliar mutantes/módulos |
 | Property-based | evidência | property-based na suíte |
 | Snapshot | evidência | snapshot estrutural da página na suíte (elevacao.test.ts, __snapshots__ versionado) + baseline visual PNG versionada; snapshot local sincronizado com .git/HEAD conferido contra o remoto (A90) |
 | Compatibilidade | evidência | matriz de versões no CI |
-| Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Dispositivo | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.ts rodando no CI: viewport, breakpoints/fluid no CSS e alvo de toque da página principal |
+| Responsivo | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.ts rodando no CI: viewport, breakpoints/fluid no CSS e alvo de toque da página principal |
 | Offline/PWA | N/A | sem PWA nem site publicado |
-| Migração/dados | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Migração/dados | N/A | sem banco, sem estado persistido e sem dataset versionado: nada a migrar; entrada é validada na borda a cada uso |
 | Backup/restore | evidência | backup/restore documentado e testado |
 | Caos/resiliência | evidência | timeout/retry/fail-closed testados (A10/A22) |
 | Observabilidade | evidência | uptime/health/log sem PII (A11/A28) |
@@ -42,12 +42,12 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Regressão | evidência | suíte completa a cada push/PR no CI |
 | Smoke/sanidade | evidência | uptime/smoke pós-deploy (A28) |
 | Exploratório | evidência | sessão exploratória da auditoria quíntupla 14/12/2026 (frentes 1–5, cético A54) |
-| i18n | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| i18n | evidência | teste novo ESP-14 2026-12-21 em tests/esp14-qa.test.ts rodando no CI: locale pt-BR (moeda/data/fuso America/Sao_Paulo), lang e charset da página |
 | Usabilidade | evidência | interface demo testável (regra 20) |
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: E2E/UI, Pentest, Mutação, Snapshot, Dispositivo, Responsivo, Migração/dados, i18n.
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abaixo).
 
 ## Elevação onda 7 — 16/12/2026 (piso v2.28 A81–A90, regras 46–48, F61–F71)
 
@@ -75,3 +75,7 @@ GAPs abertos nesta data: E2E/UI, Pentest, Mutação, Snapshot, Dispositivo, Resp
   (reforma 8,657%, ruido 5,936%). Captura padroniza 'DejaVu Sans'
   (padrão onda 9), baseline regenerada com revisão visual registrada,
   sem tocar interface; diff local 0,000%, axe 0.
+
+## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
+
+Linhas GAP fechadas nesta passada: 6 (3 com teste novo executando no CI, 2 com evidência real já existente citada na linha, 1 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
