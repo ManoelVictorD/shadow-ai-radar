@@ -13,6 +13,7 @@
     "build:panel": "vite build",
     "dev": "tsx watch src/server.ts",
     "lint": "eslint src tests panel-src",
+    "design-lint": "node scripts/design-lint.mjs",
     "start": "node dist/server.js",
     "test": "vitest run",
     "test:watch": "vitest",
