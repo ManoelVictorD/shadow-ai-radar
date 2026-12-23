@@ -241,3 +241,39 @@ input, select { font: inherit; }
 @media (prefers-reduced-motion:reduce){.carregando-inicial::before{animation:none}}
 
 code { overflow-wrap: anywhere; }
+
+/* ESP-16 (23/12/2026): cores forcadas do sistema operacional.
+   Estado nunca so por cor: borda, peso e estilo de linha
+   distinguem ativo, erro, aviso e sucesso sem fundo próprio. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, .chip-row, .chip, .chip.level-baixo, .chip.level-moderado, .chip.level-alto, .chip.level-critico {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  input, select, .field, .field label, .field input[type="file"], .field select, .check input {
+    background: Field; color: FieldText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  .btn.active {
+    background: Highlight; color: HighlightText;
+    border: 2px solid Highlight; font-weight: bold; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    background: Highlight; color: HighlightText;
+    outline: 2px solid Highlight; font-weight: bold; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  button:disabled, input:disabled, select:disabled,
+  textarea:disabled, [aria-disabled="true"] { color: GrayText;
+    border-color: GrayText; }
+  .panel, .panel h2, .panel .panel-sub, .panel + .panel {
+    background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .score-badge, .score-badge .score, .score-badge .score-label {
+    background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; font-weight: bold; }
+  .stat.critico .stat-value, .chip.level-critico, .alert.error {
+    border: 2px solid Highlight; font-weight: bold; }
+  .alert.ok {
+    border: 2px double CanvasText; font-weight: bold; }
+  svg, canvas, img { forced-color-adjust: auto; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
