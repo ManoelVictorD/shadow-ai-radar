@@ -137,7 +137,11 @@ function multipartBody(
 }
 
 function tempRadarDirs(): string[] {
-  return readdirSync(tmpdir()).filter((name) => name.startsWith('shadow-ai-radar-'));
+  // So os temporarios deste processo: outros workers rodam em paralelo
+  // e criam os deles com o mesmo prefixo-base e pid diferente.
+  return readdirSync(tmpdir()).filter((name) =>
+    name.startsWith(`shadow-ai-radar-${process.pid}-`),
+  );
 }
 
 describe('Adversário — arquivo de histórico malicioso', () => {

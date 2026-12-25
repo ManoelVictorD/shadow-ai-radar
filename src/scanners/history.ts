@@ -185,7 +185,9 @@ export function scanHistoryBuffer(buffer: Buffer): HistoryScanResult {
       'NAO_E_SQLITE',
     );
   }
-  const dir = mkdtempSync(join(tmpdir(), 'shadow-ai-radar-'));
+  // Prefixo com o pid: processos paralelos (workers de teste, instancias
+  // do servidor) nao se confundem ao listar o diretorio temporario.
+  const dir = mkdtempSync(join(tmpdir(), `shadow-ai-radar-${process.pid}-`));
   const path = join(dir, 'history.sqlite');
   try {
     copyFileSyncToTemp(buffer, path);
