@@ -118,12 +118,12 @@ export function buildReportHtml(data: ReportData): string {
         <td>${escapeHtml(f.tool_name)}</td>
         <td>${escapeHtml(f.category)}</td>
         <td>${f.occurrences}</td>
-        <td>${f.last_seen ? escapeHtml(f.last_seen.slice(0, 10)) : '—'}</td>
+        <td>${f.last_seen ? escapeHtml(f.last_seen.slice(0, 10)) : '-'}</td>
         <td><strong>${f.risk_score}</strong> (${escapeHtml(RISK_LEVEL_LABELS[f.risk_level as keyof typeof RISK_LEVEL_LABELS] ?? f.risk_level)})</td>
         <td>${escapeHtml(RECOMMENDATION_LABELS[f.recommendation as keyof typeof RECOMMENDATION_LABELS] ?? f.recommendation)}</td>
         <td>${escapeHtml(f.account_type)}</td>
         <td>${f.approved === 1 ? 'Sim' : 'Não'}</td>
-        <td>${f.decision ? escapeHtml(f.decision) : '—'}</td>
+        <td>${f.decision ? escapeHtml(f.decision) : '-'}</td>
       </tr>`,
     )
     .join('\n');
@@ -133,7 +133,7 @@ export function buildReportHtml(data: ReportData): string {
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Relatório Shadow AI — varredura #${data.scan.id}</title>
+<title>Relatório Shadow AI: varredura #${data.scan.id}</title>
 <style>
   body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #052e16; margin: 2rem; }
   h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 2rem; }
@@ -145,7 +145,7 @@ export function buildReportHtml(data: ReportData): string {
 </style>
 </head>
 <body>
-<h1>Radar de Shadow AI — Relatório da varredura #${data.scan.id}</h1>
+<h1>Radar de Shadow AI: Relatório da varredura #${data.scan.id}</h1>
 <p>Gerado em ${generated} · Origem: ${source} · Tipo: ${escapeHtml(data.scan.kind)} · Versão do catálogo: ${escapeHtml(data.catalogVersion)}</p>
 <h2>Ferramentas de IA Aplicada encontradas (${data.findings.length})</h2>
 <table>

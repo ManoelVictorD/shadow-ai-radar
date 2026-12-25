@@ -119,15 +119,15 @@ export function assessRisk(input: RiskInput): RiskAssessment {
   const recommendation = recommendationFor(level, input.approved);
 
   if (input.approved) {
-    reasons.push('Recomendação: aprovar — a ferramenta já passou pela governança da empresa.');
+    reasons.push('Recomendação: aprovar, a ferramenta já passou pela governança da empresa.');
   } else if (recommendation === 'bloquear') {
-    reasons.push('Recomendação: bloquear — o risco é crítico e o uso não é governado.');
+    reasons.push('Recomendação: bloquear, o risco é crítico e o uso não é governado.');
   } else if (recommendation === 'monitorar') {
-    reasons.push('Recomendação: monitorar — acompanhar o uso e decidir com o DPO.');
+    reasons.push('Recomendação: monitorar, acompanhar o uso e decidir com o DPO.');
   } else if (recommendation === 'treinar') {
-    reasons.push('Recomendação: treinar — orientar a equipe sobre o uso seguro.');
+    reasons.push('Recomendação: treinar, orientar a equipe sobre o uso seguro.');
   } else {
-    reasons.push('Recomendação: aprovar — risco baixo, mas registre a ferramenta no inventário.');
+    reasons.push('Recomendação: aprovar, risco baixo, mas registre a ferramenta no inventário.');
   }
 
   return { score: finalScore, level, recommendation, reasons };

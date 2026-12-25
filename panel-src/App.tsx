@@ -36,7 +36,7 @@ const RECOMMENDATION_LABELS: Record<string, string> = {
 const DECISIONS: Recommendation[] = ['aprovar', 'treinar', 'monitorar', 'bloquear'];
 
 function formatDate(iso: string | null): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   return new Date(iso).toLocaleString('pt-BR', {
     day: '2-digit',
     month: '2-digit',
@@ -215,13 +215,13 @@ export default function App() {
             <h1>
               Radar de <span>Shadow AI</span>
             </h1>
-            <p>Descubra quais ferramentas de IA Aplicada sua empresa usa — sem sair da máquina.</p>
+            <p>Descubra quais ferramentas de IA Aplicada sua empresa usa, sem sair da máquina.</p>
           </div>
         </div>
         <div className="header-meta">
           <div>
             Catálogo curado: <strong>{catalog.length} ferramentas</strong> · versão{' '}
-            <strong>{catalogVersion || '—'}</strong>
+            <strong>{catalogVersion || '-'}</strong>
           </div>
           <div>100% local · com consentimento · nada sai da máquina</div>
         </div>
@@ -265,7 +265,7 @@ export default function App() {
             </div>
             <div className="stat lima">
               <div className="stat-value">{summary?.averageScore ?? 0}</div>
-              <div className="stat-label">Risco médio (0–100)</div>
+              <div className="stat-label">Risco médio (0 a 100)</div>
             </div>
           </section>
 
@@ -291,7 +291,7 @@ export default function App() {
                 <p className="panel-sub">Ordenadas por risco. Clique para abrir o detalhe e decidir.</p>
                 {current && current.findings.length === 0 && (
                   <p className="detail-empty">
-                    Nenhuma ferramenta de IA Aplicada conhecida nesta varredura. Isso não prova ausência de uso — veja os
+                    Nenhuma ferramenta de IA Aplicada conhecida nesta varredura. Isso não prova ausência de uso, veja os
                     limites honestos abaixo.
                   </p>
                 )}
@@ -465,7 +465,7 @@ export default function App() {
                   >
                     {catalog.map((tool) => (
                       <option key={tool.id} value={tool.id}>
-                        {tool.name} — {tool.vendor}
+                        {tool.name}, {tool.vendor}
                       </option>
                     ))}
                   </select>
@@ -537,23 +537,23 @@ export default function App() {
           </div>
 
           <section className="panel" aria-label="Limites honestos" style={{ marginTop: 20 }}>
-            <h2>Limites honestos — o que o radar NÃO faz</h2>
+            <h2>Limites honestos: o que o radar NÃO faz</h2>
             <ul className="limits">
               <li>
                 <strong>Não vê celular nem outro computador.</strong> A varredura lê o histórico e os processos
                 desta máquina. Uso no celular, no computador de casa ou no navegador do colega não aparece.
               </li>
               <li>
-                <strong>Não vê navegação anônima.</strong> Janela anônima/privada não grava histórico — e o radar
+                <strong>Não vê navegação anônima.</strong> Janela anônima/privada não grava histórico, e o radar
                 não tem como saber o que passou por ela.
               </li>
               <li>
                 <strong>Não detecta ferramenta fora do catálogo.</strong> O catálogo tem as ferramentas mais
-                conhecidas (versão {catalogVersion || '—'}). Uma ferramenta nova ou obscura passa batida — e o
+                conhecidas (versão {catalogVersion || '-'}). Uma ferramenta nova ou obscura passa batida, e o
                 catálogo precisa ser atualizado.
               </li>
               <li>
-                <strong>Não lê conteúdo.</strong> O radar não sabe O QUE foi colado na ferramenta — só que a
+                <strong>Não lê conteúdo.</strong> O radar não sabe O QUE foi colado na ferramenta, só que a
                 ferramenta foi acessada, quantas vezes e quando. O risco é estimado pela política do fornecedor,
                 não pelo conteúdo real.
               </li>
@@ -563,19 +563,19 @@ export default function App() {
               </li>
               <li>
                 <strong>Não bloqueia nada sozinho.</strong> A recomendação é um parecer; bloquear, monitorar ou
-                aprovar é decisão humana — do dono da empresa ou do DPO — registrada no painel.
+                aprovar é decisão humana, do dono da empresa ou do DPO, registrada no painel.
               </li>
             </ul>
           </section>
 
           <footer className="footer">
             <p>
-              <strong>Shadow AI Radar</strong> — varredura local de Shadow AI, com consentimento. Nada sai da
+              <strong>Shadow AI Radar</strong>, varredura local de Shadow AI, com consentimento. Nada sai da
               máquina. O incidente de Shadow AI é o achado mais rápido do diagnóstico de governança de IA Aplicada:
               ver o problema é o primeiro passo para governar.
             </p>
             <p>
-              Fonte da dor: IBM/Ponemon, Cost of a Data Breach 2026 — 43% dos incidentes envolvendo IA Aplicada em 2026
+              Fonte da dor: IBM/Ponemon, Cost of a Data Breach 2026, 43% dos incidentes envolvendo IA Aplicada em 2026
               vieram de ferramentas sem supervisão. Código aberto (MIT). Sem conta, sem servidor, sem telemetria.
             </p>
           </footer>

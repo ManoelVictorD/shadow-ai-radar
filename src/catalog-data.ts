@@ -158,7 +158,7 @@ export const CATALOG: CatalogTool[] = [
       'A GitHub declara não treinar modelos com o código de repositórios privados nem com sugestões no plano Business.',
     baseRisk: 42,
     notes:
-      'O risco é o código proprietário sair do repositório para o editor do funcionário. Em conta corporativa, risco controlado. O Copilot não tem domínio próprio no histórico — é detectado pelo processo desktop e pelo uso do editor; visita ao github.com sozinha NÃO conta como uso do Copilot.',
+      'O risco é o código proprietário sair do repositório para o editor do funcionário. Em conta corporativa, risco controlado. O Copilot não tem domínio próprio no histórico, é detectado pelo processo desktop e pelo uso do editor; visita ao github.com sozinha NÃO conta como uso do Copilot.',
   },
   {
     id: 'cursor',
@@ -308,7 +308,7 @@ export const CATALOG: CatalogTool[] = [
       'O texto digitado passa pelos servidores da Grammarly; no plano gratuito, pode ser usado para melhorar o produto.',
     baseRisk: 57,
     notes:
-      'Correção de texto em tudo que o funcionário digita — e-mail, contrato, proposta — tudo passa por um terceiro.',
+      'Correção de texto em tudo que o funcionário digita, e-mail, contrato, proposta, tudo passa por um terceiro.',
   },
   {
     id: 'jasper',
@@ -431,7 +431,7 @@ export const CATALOG: CatalogTool[] = [
     trainsOnFreeTier: 'nao',
     retentionNote: 'Modelo local: o dado não sai da máquina por desenho.',
     baseRisk: 12,
-    notes: 'IA Aplicada local. Se aparecer no radar, é bom sinal — mas confirma que é a versão local.',
+    notes: 'IA Aplicada local. Se aparecer no radar, é bom sinal, mas confirma que é a versão local.',
   },
 ];
 
