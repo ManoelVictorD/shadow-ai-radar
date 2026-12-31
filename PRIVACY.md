@@ -13,3 +13,12 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Operador segundo instruções do controlador: 31/12/2026
+
+A empresa que manda varrer é controladora dos dados de uso dos
+funcionários e quem executa a varredura para ela é operador, nos
+termos do artigo 39 da LGPD. A instrução por operação, com
+finalidade, dado, prazo e medida de segurança, está registrada em
+`docs/INSTRUCOES-CONTROLADOR.md`, incluindo recusa de instrução
+ilícita e verificação pela controladora na trilha de auditoria.

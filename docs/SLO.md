@@ -7,3 +7,17 @@
 - **Recuperação:** rollback pela release anterior (docs/ROLLBACK.md);
   dado local do usuário não é tocado pela recuperação.
 - **Revisão:** SLO e orçamento revistos a cada rotação de especialistas.
+
+## Caixa-preta combinada à caixa-branca: 31/12/2026 (ESP-10)
+
+Inventário na leitura do capítulo Monitoring Distributed Systems do
+Google SRE Book. Sintoma de fora: painel sem abrir, `/api/health`
+sem resposta ou varredura que não termina para quem opera. Causa por
+dentro: trilha de auditoria em `/api/audit` com ator, ação e
+detalhe, registro do servidor e estado do banco local das
+varreduras. Chamado imediato só para sintoma ativo: health fora do
+ar durante uma varredura autorizada ou relatório que não sai.
+Detalhe interno sem sintoma, como ferramenta nova no catálogo sem
+uso, fica em painel e registro, sem chamado. Prova executável:
+`tests/esp-2026-12-31.test.ts` sonda health e auditoria na mesma
+instância.

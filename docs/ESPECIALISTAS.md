@@ -72,3 +72,17 @@ divergência resolve-se por evidência da disciplina, nunca por média.
   vocabulário geométrico onde há gráfico/radar, sem dependência nova.
 - Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) NÃO usada
   como referência aprovada.
+
+## Passada de especialistas de 31/12/2026: varredura local de Shadow AI
+
+Base relida antes do push: HEAD `6168a54d6744c97b07cad5e0527d718dc2defc72`. Práticas da baseline A200 (estudo de 30/12/2026), uma por disciplina ESP-08 a ESP-14. Veredito por prática com cadeia referência, decisão e evidência; N/A só por superfície inexistente nomeada e buscada neste repositório.
+
+| Prática | Veredito | Referência, decisão e evidência |
+|---|---|---|
+| ESP-08 Desktop | N/A | Electron e BrowserWindow buscados em código e dependências: o Radar é servidor local com painel web, sem janela desktop própria exibindo dado sensível. |
+| ESP-09 IoT/embarcado | N/A | firmware, ESP32 e MQTT buscados no fonte: nenhum aparelho; a varredura lê histórico e processos da própria máquina. |
+| ESP-10 Cloud/DevOps/SRE | PASSA | Google SRE Book: inventário sintoma e sinal em docs/SLO.md ligando health e painel à trilha de auditoria e ao banco local, provado por sonda executável nas duas rotas. |
+| ESP-11 Segurança ofensiva | N/A | OWASP WSTG-IDNT-04: sem cadastro, entrada ou recuperação de conta; o identificador de varredura é registro local, não identificador de pessoa, e rota inválida responde 400 genérico. |
+| ESP-12 Defensiva/AppSec | PASSA | NIST SSDF PW.5.1: padrão TypeScript versionado em docs/CODIFICACAO-SEGURA.md, cobrado por ESLint, tsc e format-check. Correção real: override de minimatch alargado para ^11.0.31 em toda cópia, conforme A203, pois a cópia 3.1.5 ficava abaixo do mínimo. |
+| ESP-13 Privacidade/LGPD | PASSA | LGPD artigo 39: empresa controladora e executor operador nomeados, instrução por operação em docs/INSTRUCOES-CONTROLADOR.md com finalidade, dado, prazo, segurança, suboperador e recusa de instrução ilícita. |
+| ESP-14 QA | PASSA | NASA NPR 7150.2D, MC/DC de assessRisk: caso base e cinco pares de uma condição só em tests/esp-2026-12-31.test.ts, 5 de 5 condições provadas pelo valor exato. |
