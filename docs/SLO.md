@@ -21,3 +21,7 @@ Detalhe interno sem sintoma, como ferramenta nova no catálogo sem
 uso, fica em painel e registro, sem chamado. Prova executável:
 `tests/esp-2026-12-31.test.ts` sonda health e auditoria na mesma
 instância.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Pessoa e chamada quando a varredura autorizada nao termina ou o painel nao abre durante o trabalho, ha o que fazer de imediato (reiniciar o servico local, liberar o banco travado ou repetir a coleta) e quem opera esta sem o relatorio de risco. Ferramenta nova no catalogo, achado isolado e ruido de processo sem uso viram painel e registro, nunca chamado.

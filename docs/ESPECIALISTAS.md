@@ -86,3 +86,15 @@ Base relida antes do push: HEAD `6168a54d6744c97b07cad5e0527d718dc2defc72`. Prá
 | ESP-12 Defensiva/AppSec | PASSA | NIST SSDF PW.5.1: padrão TypeScript versionado em docs/CODIFICACAO-SEGURA.md, cobrado por ESLint, tsc e format-check. Correção real: override de minimatch alargado para ^11.0.31 em toda cópia, conforme A203, pois a cópia 3.1.5 ficava abaixo do mínimo. |
 | ESP-13 Privacidade/LGPD | PASSA | LGPD artigo 39: empresa controladora e executor operador nomeados, instrução por operação em docs/INSTRUCOES-CONTROLADOR.md com finalidade, dado, prazo, segurança, suboperador e recusa de instrução ilícita. |
 | ESP-14 QA | PASSA | NASA NPR 7150.2D, MC/DC de assessRisk: caso base e cinco pares de uma condição só em tests/esp-2026-12-31.test.ts, 5 de 5 condições provadas pelo valor exato. |
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Painel sem imagem de conteudo: marca em SVG inline, graficos desenhados e capturas apenas como baseline de teste. O img encontrado vive em payload adversarial de teste, fora da pagina. |
+| ESP-16 titulo da pagina | PASSA | Titulo unico do painel descreve o radar de Shadow AI; selecionar varredura ou ferramenta muda o detalhe na mesma tela, sem vista nova e sem nome de empresa no titulo. |
+| ESP-17 excecao nao ignorada | PASSA | Espera de fontes da QA visual deixou de engolir o erro e registra aviso nomeado; arquivo ilegivel do check-links justificado no lugar. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com host, porta, hosts permitidos, banco local e ferramentas, sem valor real; protecao de .env ja existia no .gitignore. |
+| ESP-19 dependency review | PASSA | Revisao de dependencias so no pull_request, fail-on-severity high e action por SHA completo, relidos no workflow. |
+| ESP-20 alerta acionavel | PASSA | Criterio de chamado do radar registrado no docs/SLO.md nesta data. |
+| ESP-21 esquema de modelo | N/A | Julgado pelo codigo: o radar detecta ferramentas de IA de terceiros por catalogo versionado e pontua risco por regra deterministica em src/risk.ts. Nao treina, nao serve modelo e nao gera embedding; sem superficie de esquema de modelo. |
